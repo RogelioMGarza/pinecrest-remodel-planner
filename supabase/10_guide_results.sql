@@ -1,0 +1,10 @@
+-- Session 5 Block 3: guide agent results (applied as migration golf_guide_results). SYNTHETIC DATA.
+-- 1) synthetic field last_renovated_year on golf.dim_hole (E06, M03, H07 left null), appended to golf.v_hole_features
+-- 2) golf.guide_results: result_id uuid default gen_random_uuid(), source_record_id, status ready|needs_info,
+--    record_kind final|draft, rule_id, reason, question (required for needs_info, null for ready), guide_version,
+--    period_from/to, created_at default now(). RLS on, no policies.
+-- 3) public.golf_save_guide_result(...) -> {ok, id, status, record_kind, created_at}: execute granted to service_role only
+--    (n8n calls it with the project's secret key stored as an n8n credential).
+-- 4) public.golf_guide_result(p_id uuid) and public.golf_guide_results(p_hole text, p_limit int): read-only, granted to anon
+--    (the app's server reads them with the publishable key, like every other golf_* read).
+-- Full SQL: see the migration in Supabase (Database > Migrations > golf_guide_results).

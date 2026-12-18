@@ -1,0 +1,25 @@
+hole_id,course_id,hole_number,par,length_yd,elevation_change_ft,green_slope_pct,dogleg_angle_deg,fairway_width_yd,design_note
+E01,C1,1,4,360,-6,1.5,5,42.0,
+E02,C1,2,3,140,4,1.8,0,,
+E03,C1,3,4,350,-10,1.6,10,40.0,
+E04,C1,4,4,380,18,5.5,15,34.0,PLANTED: severe green slope -> plays Hard for beginners
+E05,C1,5,5,480,2,1.7,15,44.0,
+E06,C1,6,3,150,-4,1.5,0,,
+E07,C1,7,5,535,14,2.4,25,32.0,"PLANTED: signature hole, Medium but within tolerance"
+E08,C1,8,4,365,0,1.6,5,40.0,
+M01,C2,1,4,395,14,2.4,20,33.0,
+M02,C2,2,3,150,-6,1.6,0,,Easy hole on Medium course (allowed)
+M03,C2,3,4,405,10,2.6,25,32.0,
+M04,C2,4,5,520,18,2.5,25,34.0,
+M05,C2,5,4,385,8,2.4,20,33.0,
+M06,C2,6,4,420,25,3.2,30,28.0,PLANTED: Heron Lake 38% of route -> Hard (allowed)
+M07,C2,7,3,170,12,2.8,0,,
+M08,C2,8,4,400,12,2.5,20,33.0,
+H01,C3,1,4,440,30,3.4,30,27.0,
+H02,C3,2,4,355,2,1.5,5,42.0,"PLANTED: flat, open -> plays Easy on Hard course"
+H03,C3,3,3,195,20,3.6,0,,
+H04,C3,4,5,560,35,3.3,40,26.0,
+H05,C3,5,3,145,-5,1.4,0,,"PLANTED: short, flat par 3 -> plays Easy on Hard course"
+H06,C3,6,4,430,18,3.6,30,28.0,
+H07,C3,7,4,420,20,2.9,25,30.0,
+H08,C3,8,5,490,0,1.6,10,45.0,PLANTED: wide flat par 5 -> plays Easy on Hard course

@@ -1,0 +1,22 @@
+/* "Check against project guide" panel (hole page) */
+.gc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: start; }
+.gc-h { font-size: 14px; margin: 0 0 8px; }
+.gc-h .sub2 { display: inline; margin-left: 6px; font-weight: 400; font-size: 12px; color: var(--muted); }
+.gc-sel { font-size: 13px; }
+.gc-sel th { position: static; background: none; font-family: ui-monospace, Consolas, monospace; font-weight: 500; width: 45%; }
+.gc-sel td { font-variant-numeric: tabular-nums; }
+.gc-missing { color: var(--crit-text); font-weight: 600; }
+.gc-out { margin-top: 12px; }
+.gc-meta { font-size: 13px; color: var(--ink-2); margin: 0 0 8px; }
+.gc-rule { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--surface-2); }
+.gc-rule p { margin: 6px 0 0; font-size: 14px; }
+.gc-id { display: inline-block; font-weight: 700; font-family: ui-monospace, Consolas, monospace; background: var(--ink); color: var(--surface);
+  border-radius: 6px; padding: 1px 8px; margin-right: 8px; }
+.gc-res { font-weight: 700; }
+.gc-res.is-good { color: var(--good-text); }
+.gc-res.is-bad { color: var(--crit-text); }
+.sub2 { font-size: 12px; color: var(--muted); }
+.gc-saved { border-left: 3px solid var(--border); padding: 2px 0 2px 12px; }
+.gc-saved.is-good { border-left-color: #2e8b57; }
+.gc-saved.is-bad { border-left-color: #c98a1b; }
+#gcSaved { margin-top: 14px; }

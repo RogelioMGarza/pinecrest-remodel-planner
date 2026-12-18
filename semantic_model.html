@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golf Remodel Semantic Model</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1d2433; --muted:#5b6475; --line:#d9dee7; --accent:#2f6b3f; --warn:#9a5b00; --card:#f6f8f5; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:1280px; margin:0 auto; padding:20px 16px 32px; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  .sub { color:var(--muted); margin:0 0 14px; }
+  .tag { display:inline-block; background:#fff3d6; color:var(--warn); border:1px solid #f0d49a; border-radius:4px; padding:1px 6px; font-size:12px; font-weight:600; }
+  .dh { font-size:15px; margin:18px 0 6px; }
+  .diagram { border:1px solid var(--line); border-radius:8px; padding:8px; overflow-x:auto; background:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin-top:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .card h2 { font-size:13px; margin:0 0 6px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); }
+  .card ul { margin:0; padding-left:18px; } .card li { margin:2px 0; }
+  code { font-size:12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pinecrest Golf Park — Semantic Model <span class="tag">SYNTHETIC DATA</span></h1>
+  <p class="sub">Star schema around <b>fact_hole_score</b> (grain: player × round × hole). Solid line = active 1:N relationship, filter flows from the "one" side to the "many" side. Dashed line = inactive or detail-only (never filters scores).</p>
+
+  <h2 class="dh">A · Core star schema: what filters the scores</h2>
+  <div class="diagram">
+<pre class="mermaid">
+erDiagram
+  dim_course ||--|{ dim_hole : "1:N filters"
+  dim_hole ||--o{ fact_hole_score : "1:N filters"
+  v_hole_features ||--o{ fact_hole_score : "1:N filters"
+  fact_round ||--|{ fact_hole_score : "1:N (8 per round) filters"
+  dim_date ||--o{ fact_round : "1:N filters"
+  dim_player ||--o{ fact_hole_score : "1:N filters"
+  dim_player ||..o{ fact_round : "inactive"
+  dim_course ||..o{ fact_round : "inactive"
+
+  fact_hole_score {
+    string score_id PK "FACT grain: player x round x hole"
+    string round_id FK
+    string hole_id FK
+    string player_id FK
+    int strokes
+    int putts
+    int penalty_strokes
+    int sand_shots
+    bool fairway_hit "null on par 3"
+    bool green_in_regulation
+  }
+  fact_round {
+    string round_id PK "used as dim_round"
+    string player_id FK "inactive path"
+    string course_id FK "inactive path"
+    date round_date FK
+    float wind_mph
+    float temp_c
+  }
+  dim_date {
+    date date PK
+    int month
+    string quarter
+    string season
+  }
+  dim_player {
+    string player_id PK
+    string player_name
+    int age
+    string level
+    float handicap_index
+  }
+  dim_course {
+    string course_id PK
+    string course_name
+    string target_tier
+    float target_min
+    float target_max
+    float target_value
+  }
+  dim_hole {
+    string hole_id PK
+    string course_id FK
+    int par
+    int length_yd
+    int elevation_change_ft
+    float green_slope_pct
+    int dogleg_angle_deg
+  }
+  v_hole_features {
+    string hole_id PK "1:1 with dim_hole"
+    float lake_coverage_pct
+    int river_length_m
+    int river_crossings
+    int bunker_count
+    int bunker_area_sqm
+  }
+</pre>
+  </div>
+
+  <h2 class="dh">B · Hole-features sub-model: pre-aggregated into v_hole_features, never joined to scores</h2>
+  <div class="diagram">
+<pre class="mermaid">
+erDiagram
+  dim_hole ||--|| v_hole_features : "1:1 pre-aggregated"
+  dim_hole ||--o{ dim_sand_trap : "1:N"
+  dim_hole ||--o{ bridge_hole_lake : "1:N"
+  dim_lake ||--|{ bridge_hole_lake : "1:N  (M:N bridge)"
+  dim_hole ||--o{ bridge_hole_river : "1:N"
+  dim_river ||--|{ bridge_hole_river : "1:N  (M:N bridge)"
+
+  dim_hole {
+    string hole_id PK
+    string course_id FK
+  }
+  v_hole_features {
+    string hole_id PK
+    int bunker_count "COUNT traps"
+    int bunker_area_sqm "SUM area"
+    float lake_coverage_pct "SUM coverage"
+    int river_length_m "SUM length"
+    int river_crossings "COUNT crossings"
+  }
+  dim_sand_trap {
+    string trap_id PK
+    string hole_id FK
+    string trap_type
+    int area_sqm
+    float lip_height_m
+  }
+  bridge_hole_lake {
+    string hole_id PK,FK
+    string lake_id PK,FK
+    float route_coverage_pct
+  }
+  dim_lake {
+    string lake_id PK
+    string lake_name
+    int surface_area_sqm
+    float max_depth_m
+  }
+  bridge_hole_river {
+    string hole_id PK,FK
+    string river_id PK,FK
+    int length_in_hole_m
+    bool crosses_fairway
+  }
+  dim_river {
+    string river_id PK
+    string river_name
+    int total_length_m
+    float avg_width_m
+  }
+</pre>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Grains &amp; rows</h2>
+      <ul>
+        <li><b>fact_hole_score</b>: player × round × hole, 18,656 rows</li>
+        <li><b>fact_round</b> (as dim_round): round, 2,332 rows, 8 scores each</li>
+        <li><b>dim_hole</b> 24 · <b>dim_course</b> 3 · <b>dim_player</b> 300 · <b>dim_date</b> 365</li>
+        <li><b>v_hole_features</b>: 1 row per hole (24); bridges and traps pre-aggregated</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>KPIs (none additive across holes)</h2>
+      <ul>
+        <li><b>Avg strokes over par</b>: SUM(strokes − par) / COUNT(scores)</li>
+        <li><b>Hole Difficulty Index</b>: mean of the Beginner / Intermediate / Advanced averages; NULL if any level has fewer than 30 scores</li>
+        <li><b>Course Difficulty</b>: mean of the 8 hole indices</li>
+        <li><b>Course Fit</b>: course average in band, no hole 2 tiers away, ≤ 2 off-tier holes</li>
+        <li><b>Changes Needed</b>: minimum holes to remodel (summable across courses)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Join proof (build_model.py)</h2>
+      <ul>
+        <li>Strokes: fact 102,631 = v_score 102,631 = sum by course 102,631 ✔</li>
+        <li>Direct fact ⋈ sand traps: 269,759 (×2.63) ✘ → use v_hole_features</li>
+        <li>Difficulty Index SQL = pandas on all 24 holes ✔</li>
+        <li>Meadow 1.06 (1 change) · Ridge 1.54 (fits) · Canyon 1.83 (3 changes)</li>
+      </ul>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral", er: { layoutDirection: "TB", minEntityWidth: 120, useMaxWidth: true, fontSize: 14 } });</script>
+</body>
+</html>

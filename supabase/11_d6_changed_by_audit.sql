@@ -1,0 +1,9 @@
+-- Session 6 D6 fix (applied as migrations golf_d6_changed_by_and_audit + golf_d6_audit_row_key_fix).
+-- 1) golf.course_rule_change.changed_by text NOT NULL, 2-60 chars. The one older row is marked
+--    'not recorded (saved before the D6 fix)' instead of guessing a name.
+-- 2) public.golf_set_max_off_tier(..., p_changed_by text, p_source_context) now refuses a save without a name and stores it;
+--    golf_course_rules returns changed_by in the history. Execute still granted to service_role only.
+-- 3) golf.change_audit + trigger golf.audit_row() on golf.dim_course and golf.dim_hole: every INSERT/UPDATE/DELETE, including
+--    direct SQL edits, records who (app user via app.changed_by, else the database role), role, reason (app.change_reason),
+--    old row, new row and time. RLS on, no policies.
+-- Full SQL: Supabase > Database > Migrations.

@@ -1,0 +1,7 @@
+hole_id,river_id,length_in_hole_m,crosses_fairway
+E07,RV1,140,False
+M01,RV1,110,True
+M04,RV1,160,False
+H01,RV2,180,True
+H04,RV2,260,True
+H07,RV2,150,True

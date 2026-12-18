@@ -1,0 +1,4 @@
+course_id,course_name,target_tier,target_min,target_max,target_value,max_off_tier_holes,holes,is_synthetic
+C1,Meadow,Easy,0.0,1.2,0.8,2,8,True
+C2,Ridge,Medium,1.2,1.9,1.55,2,8,True
+C3,Canyon,Hard,1.9,99.0,2.3,2,8,True

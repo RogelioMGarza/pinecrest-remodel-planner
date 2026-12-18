@@ -1,0 +1,8 @@
+# secrets: never commit (the app reads them from Vercel / local .env)
+.env
+.env.*
+!.env.example
+# generated / local
+*.sqlite
+__pycache__/
+.vercel/

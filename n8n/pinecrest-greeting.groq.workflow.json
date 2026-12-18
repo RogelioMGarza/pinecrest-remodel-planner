@@ -1,0 +1,215 @@
+{
+  "name": "Pinecrest - project greeting (connection test, Groq - free backup)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pinecrest-greeting",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "8d0c7c3e-0001-4a1a-9c01-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "pinecrest-greeting",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_HEADER_AUTH_CREDENTIAL_ID",
+          "name": "Pinecrest webhook secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "8d0c7c3e-0002-4a1a-9c01-000000000002",
+              "leftValue": "={{ ($json.body.projectName ?? '').toString().trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8d0c7c3e-0003-4a1a-9c01-000000000003",
+      "name": "Has project name?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write one short, friendly greeting (max 25 words) welcoming the project named \"{{ $json.body.projectName.toString().trim().slice(0, 80) }}\". Reply with the greeting only, no quotes."
+      },
+      "id": "8d0c7c3e-0004-4a1a-9c01-000000000004",
+      "name": "Greet project",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        500,
+        -100
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "temperature": 0.4,
+          "maxTokensToSample": 120
+        }
+      },
+      "id": "8d0c7c3e-0005-4a1a-9c01-000000000005",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        500,
+        120
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "REPLACE_WITH_YOUR_EXISTING_GROQ_CREDENTIAL_ID",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"projectName\": $('Webhook').item.json.body.projectName.toString().trim(), \"greeting\": $json.text.trim() } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "8d0c7c3e-0006-4a1a-9c01-000000000006",
+      "name": "Respond: greeting",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": \"The model call failed: \" + ($json.error?.message ?? $json.error ?? \"unknown error\") } }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "8d0c7c3e-0007-4a1a-9c01-000000000007",
+      "name": "Respond: model error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": \"projectName is required\" } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "8d0c7c3e-0008-4a1a-9c01-000000000008",
+      "name": "Respond: missing name",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        500,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Has project name?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has project name?": {
+      "main": [
+        [
+          {
+            "node": "Greet project",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond: missing name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Greet project": {
+      "main": [
+        [
+          {
+            "node": "Respond: greeting",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond: model error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Greet project",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

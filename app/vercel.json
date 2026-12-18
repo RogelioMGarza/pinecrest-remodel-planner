@@ -1,0 +1,16 @@
+{
+  "functions": {
+    "api/guide-check.py": {
+      "maxDuration": 60
+    },
+    "api/explain.py": {
+      "maxDuration": 60
+    },
+    "api/ask.py": {
+      "maxDuration": 60
+    },
+    "api/suggest.py": {
+      "maxDuration": 60
+    }
+  }
+}

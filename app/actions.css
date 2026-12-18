@@ -1,0 +1,42 @@
+/* "Email this finding" panel (course page) */
+.em-form { display: grid; gap: 6px; max-width: 860px; }
+.em-form > label, .em-send > label:not(.em-check) { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-top: 6px; }
+.em-form input:not([type=checkbox]), .em-form textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--page);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; width: 100%; box-sizing: border-box; }
+.em-form textarea { font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.5; resize: vertical; }
+.em-row { display: flex; gap: 10px; font-size: 14px; }
+.em-k { width: 64px; flex: none; color: var(--muted); font-size: 13px; }
+.em-send { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 4px; }
+.em-send > label:not(.em-check) { flex-basis: 100%; margin: 0; }
+.em-send #emPhrase { width: 240px; }
+.em-check { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+.em-send #emBtn { font-weight: 600; }
+.em-warn { margin: 0 0 8px; font-size: 14px; color: var(--crit-text); }
+.em-out { margin-top: 12px; max-width: 860px; }
+.em-dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 12px; margin: 8px 0; font-size: 14px; }
+.em-dl dt { color: var(--muted); }
+.em-dl dd { margin: 0; overflow-wrap: anywhere; }
+.em-confirm { border-left-color: var(--warn, #c98a1b); }
+.em-confirm #emConfirm { font-weight: 600; }
+
+/* "Course rule · allowed off-tier holes" panel (course page) */
+.rl-val { font-size: 18px; }
+.rl-predict { margin-top: 8px; }
+.rl-h { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 6px; }
+.rl-tab { font-size: 14px; max-width: 620px; margin: 6px 0; }
+.rl-tab th, .rl-tab td { padding: 4px 10px; }
+.rl #rlNew { width: 120px; }
+/* Ask your data */
+.ask-log { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.ask-log:empty { display: none; }
+.ask-msg { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; max-width: 85%; }
+.ask-msg p { margin: 2px 0 0; }
+.ask-user { align-self: flex-end; background: var(--surface-2, var(--surface)); }
+.ask-assistant { align-self: flex-start; }
+.ask-who { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.ask-wait p { color: var(--ink-2); font-style: italic; }
+.ask-err { border-color: #d03b3b; }
+.ask-sug { font-size: 12px; padding: 2px 8px; margin: 2px; }
+/* AI suggestions */
+.sg-prop { border-left: 3px solid var(--accent, #3b6fd0); padding: 4px 12px; margin: 8px 0; }
+.sg-prop p { margin: 2px 0; }

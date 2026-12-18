@@ -1,0 +1,8 @@
+hole_id,lake_id,route_coverage_pct
+E03,L1,6.0
+E06,L1,8.0
+M05,L2,12.0
+M06,L2,38.0
+H03,L3,22.0
+H04,L3,15.0
+H06,L3,25.0

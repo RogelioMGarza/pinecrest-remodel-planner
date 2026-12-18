@@ -1,0 +1,4 @@
+course_id,course_name,target_tier,target_min,target_max,target_value,holes,holes_rated,course_difficulty,off_tier_holes,holes_two_tiers_away,course_fits,max_off_tier_holes,changes_needed,holes_to_change
+C1,Meadow,Easy,0.0,1.2,0.8,8,8,1.061707395469714,2,1,0,2,1,E04
+C2,Ridge,Medium,1.2,1.9,1.55,8,8,1.5431555200631042,2,0,1,2,0,
+C3,Canyon,Hard,1.9,99.0,2.3,8,8,1.8270358546201972,3,3,0,2,3,"H02, H05, H08"

@@ -1,0 +1,3 @@
+river_id,river_name,total_length_m,avg_width_m,flow
+RV1,Cedar Creek,1350,4.0,slow
+RV2,Stone River,1900,9.5,fast
